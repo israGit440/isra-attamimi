@@ -12,6 +12,7 @@ class indexpage extends StatefulWidget{
 }
 
 class _indexpagestate extends State<indexpage>{
+
   int _bottomnavindex = 0;
   List<Widget> _pages = [
     Homepage(),
@@ -55,16 +56,17 @@ class _indexpagestate extends State<indexpage>{
 
       Stack(
         children: [
-          IndexedStack(
-            index: _bottomnavindex,
-            children: _pages,
-          ),
           Positioned.fill(
             child: Image.asset(
               "images/ww.jpeg",
               fit: BoxFit.cover,
             ),
-          )
+          ),
+          IndexedStack(
+            index: _bottomnavindex,
+            children: _pages,
+          ),
+
         ]
       ),
       bottomNavigationBar:
@@ -72,42 +74,37 @@ class _indexpagestate extends State<indexpage>{
       Padding(
         padding: const EdgeInsets.all(12.0),
         child: Container(
-          decoration: BoxDecoration(
-
-            borderRadius: BorderRadius.circular(40),
-
-          ),
           child: ClipRRect(
-              borderRadius: BorderRadius.circular(40),
+              borderRadius: BorderRadius.circular(10),
             child: BottomNavigationBar(
-                backgroundColor: Colors.green.withOpacity(0.5),
                 currentIndex: _bottomnavindex,
                 onTap: (index){
                   setState(() {
                     _bottomnavindex = index;
                   });
                 },
-                selectedItemColor: Colors.lightGreen[900],
-                unselectedItemColor: Colors.grey[800],
+                selectedItemColor: Colors.white,
+                unselectedItemColor: Colors.white,
                 items: [
                   BottomNavigationBarItem(
+                    backgroundColor: Color(0xFF657E82),
 
               icon: Icon(Icons.home),
 
                           label: "Home Page"
                   ),
                   BottomNavigationBarItem(
-                   
+                      backgroundColor: Color(0xFF657E82),
                       icon: Icon(Icons.search),
                       label: 'search page'
                   ),
                   BottomNavigationBarItem(
-
+                      backgroundColor: Color(0xFF657E82),
                       icon: Icon(Icons.settings),
                       label: 'setting page'
                   ),
                   BottomNavigationBarItem(
-
+                      backgroundColor: Color(0xFF657E82),
                       icon: Icon(Icons.login),
                       label: 'login page'
                   ),

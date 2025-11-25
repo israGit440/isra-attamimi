@@ -8,6 +8,11 @@ class checkboxpage extends StatefulWidget{
 class _checkpagestate extends State<checkboxpage>{
   @override
   Widget build (BuildContext context) {
-    return Scaffold();
+    return Scaffold(
+      extendBody: true,
+      backgroundColor: Colors.transparent,
+
+      extendBodyBehindAppBar: true,
+    );
   }
 }

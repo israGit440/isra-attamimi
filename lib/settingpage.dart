@@ -8,6 +8,11 @@ class settingpage extends StatefulWidget {
 class _settingpagestate extends State<settingpage>{
   @override
   Widget build (BuildContext context) {
-    return Scaffold();
+    return Scaffold(
+      extendBody: true,
+      backgroundColor: Colors.transparent,
+
+      extendBodyBehindAppBar: true,
+    );
   }
 }
